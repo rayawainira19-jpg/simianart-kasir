@@ -15,8 +15,8 @@ Tanggal pengujian aktual harus diisi oleh anggota kelompok setelah menjalankan a
 | 9 | Nama layanan duplikat | Tidak valid | Tambah nama yang sudah ada | Penyimpanan ditolak; pesan duplikat tampil | Belum diuji di mesin pengembang |
 | 10 | Update nama yang sama | Normal | Edit layanan tanpa mengganti namanya | Update berhasil; unique ignore bekerja | Belum diuji di mesin pengembang |
 | 11 | Update menjadi nama layanan lain | Tidak valid | Ubah nama menjadi nama milik layanan lain | Update ditolak | Belum diuji di mesin pengembang |
-| 12 | Hapus layanan yang belum dipakai | Normal | Hapus layanan yang tidak terkait pesanan | Data dihapus setelah konfirmasi browser | Belum diuji di mesin pengembang |
-| 13 | Hapus layanan yang sudah dipakai | Batas | Coba hapus layanan yang ada di rincian pesanan | Ditolak; pengguna diminta menonaktifkan layanan | Belum diuji di mesin pengembang |
+| 12 | Hapus layanan yang belum dipakai | Normal | Hapus layanan yang tidak terkait pesanan | Data dihapus setelah konfirmasi browser | Lulus |
+| 13 | Hapus layanan yang sudah dipakai | Batas | Coba hapus layanan yang ada di rincian pesanan | Ditolak; pengguna diminta menonaktifkan layanan | Lulus |
 | 14 | Admin mengakses master layanan | Akses tidak sah | Login Admin, buka `/layanan` atau kirim DELETE | HTTP 403; data tidak berubah | Belum diuji di mesin pengembang |
 | 15 | Seeder data awal | Normal | Jalankan `php artisan migrate:fresh --seed` | Tabel terbentuk, akun Owner/Admin dan 11 layanan tersedia | Belum diuji di mesin pengembang |
 
