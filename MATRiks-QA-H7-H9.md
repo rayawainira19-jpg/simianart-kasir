@@ -1,33 +1,27 @@
-# Matriks QA H7–H9 — Sistem Kasir Simian Art
+# Matriks QA — Sistem Kasir Simian Art (Fokus Owner)
 
-Tanggal pengujian aktual harus diisi oleh anggota kelompok setelah menjalankan aplikasi pada komputer pengembang. Status di bawah adalah target/hasil yang diharapkan, bukan klaim bahwa semua skenario telah dijalankan.
+Diuji 1 Januari 2027 dengan tes otomatis pada salinan proyek di server uji (PHP 8.3, SQLite, paket Symfony 7.4), bukan di komputer pengembang. Tampilan di browser belum diperiksa.
 
 | No. | Skenario | Jenis | Langkah uji | Hasil yang diharapkan | Status aktual |
 |---:|---|---|---|---|---|
-| 1 | Beranda publik | Normal | Buka `/` tanpa login | Halaman beranda tampil (HTTP 200) | Belum diuji di mesin pengembang |
-| 2 | Profil publik | Normal | Buka `/profil` tanpa login | Halaman profil tampil (HTTP 200) | Belum diuji di mesin pengembang |
-| 3 | Akses dashboard tanpa login | Batas | Buka `/dashboard` | Dialihkan ke `/login` | Belum diuji di mesin pengembang |
-| 4 | Daftar dan pencarian layanan | Normal | Login Owner, buka Layanan, cari “Baliho” | Daftar sesuai kata pencarian | Belum diuji di mesin pengembang |
-| 5 | Tambah layanan valid | Normal | Isi seluruh kolom dengan data valid | Data tersimpan dan pesan sukses tampil | Belum diuji di mesin pengembang |
-| 6 | Nama layanan kosong | Tidak valid | Simpan form tanpa nama | Penyimpanan ditolak; pesan muncul di kolom nama | Belum diuji di mesin pengembang |
-| 7 | Harga bukan angka | Tidak valid | Isi harga dengan teks | Penyimpanan ditolak; pesan validasi harga tampil | Belum diuji di mesin pengembang |
-| 8 | Harga nol/negatif | Batas/tidak valid | Isi harga 0 atau angka negatif | Penyimpanan ditolak | Belum diuji di mesin pengembang |
-| 9 | Nama layanan duplikat | Tidak valid | Tambah nama yang sudah ada | Penyimpanan ditolak; pesan duplikat tampil | Belum diuji di mesin pengembang |
-| 10 | Update nama yang sama | Normal | Edit layanan tanpa mengganti namanya | Update berhasil; unique ignore bekerja | Belum diuji di mesin pengembang |
-| 11 | Update menjadi nama layanan lain | Tidak valid | Ubah nama menjadi nama milik layanan lain | Update ditolak | Belum diuji di mesin pengembang |
-| 12 | Hapus layanan yang belum dipakai | Normal | Hapus layanan yang tidak terkait pesanan | Data dihapus setelah konfirmasi browser | Lulus |
-| 13 | Hapus layanan yang sudah dipakai | Batas | Coba hapus layanan yang ada di rincian pesanan | Ditolak; pengguna diminta menonaktifkan layanan | Lulus |
-| 14 | Admin mengakses master layanan | Akses tidak sah | Login Admin, buka `/layanan` atau kirim DELETE | HTTP 403; data tidak berubah | Belum diuji di mesin pengembang |
-| 15 | Seeder data awal | Normal | Jalankan `php artisan migrate:fresh --seed` | Tabel terbentuk, akun Owner/Admin dan 11 layanan tersedia | Belum diuji di mesin pengembang |
+| 1 | Login Owner | Normal | Masukkan nama pengguna dan kata sandi benar | Masuk ke aplikasi | **Lulus**: data benar diterima |
+| 2 | Kata sandi salah | Tidak valid | Login dengan kata sandi salah | Login ditolak | **Lulus**: akses tidak diberikan |
+| 3 | Dashboard Owner | Normal | Buka `/dashboard` | Saldo dan piutang tampil | **Lulus**: saldo kas dan total piutang muncul |
+| 4 | Tambah layanan valid | Normal | Isi semua kolom dengan benar | Data tersimpan, pesan sukses | **Lulus**: layanan baru tersimpan |
+| 5 | Harga layanan nol/negatif | Batas | Isi harga 0 atau -5 | Penyimpanan ditolak | **Lulus**: validasi harga menolak |
+| 6 | Nama layanan duplikat | Tidak valid | Tambah nama "Baliho" lagi | Penyimpanan ditolak | **Lulus**: nama ganda ditolak |
+| 7 | Hapus layanan terpakai | Batas | Hapus layanan yang ada di pesanan | Ditolak dengan pesan | **Lulus**: data tetap ada |
+| 8 | Admin membuka menu Owner | Akses tidak sah | Login Admin, buka Layanan, Pengguna, Pengaturan, Promo | HTTP 403 | **Lulus**: keempat halaman ditolak |
+| 9 | Catat pengeluaran | Normal | Simpan pengeluaran kas Rp50.000 | Tersimpan, saldo kas berkurang | **Lulus**: saldo turun Rp50.000 |
+| 10 | Pengeluaran nol | Batas | Isi nominal 0 | Penyimpanan ditolak | **Lulus**: data tidak bertambah |
+| 11 | Filter pengeluaran | Normal | Pilih rentang tanggal hari ini | Hanya data hari ini tampil | **Lulus**: data lama tidak tampil |
+| 12 | Tambah akun Admin | Normal | Isi data akun yang valid | Akun tersimpan | **Lulus**: akun Admin baru terbuat |
+| 13 | Kata sandi terlalu pendek | Tidak valid | Buat akun dengan sandi 3 karakter | Ditolak, minimal 8 karakter | **Lulus**: validasi sandi menolak |
+| 14 | Owner menonaktifkan diri sendiri | Batas | Ubah peran sendiri menjadi Admin dan nonaktif | Peran dan status tidak berubah | **Lulus**: tetap Owner dan aktif |
+| 15 | Laporan tahunan dan Excel | Normal/akses | Owner buka laporan dan unduh Excel; Admin coba unduh | Owner berhasil, Admin 403 | **Lulus**: berkas terunduh, Admin ditolak |
 
 ## Pembagian kontribusi
 
-- **MOE (Backend):** Controller, Form Request, migration/index unik, policy/middleware, seeder, pengujian backend, dan pemeriksaan log.
-- **Nurmasitah (Frontend/UI):** Layout publik, beranda, profil, tampilan tabel dan form layanan, konfirmasi hapus, responsivitas, dan uji tampilan.
-- Keduanya membuat branch fitur dan Pull Request masing-masing. Setiap PR harus diperiksa anggota lain sebelum merge.
-
-## Catatan role dan domain
-
-Instruksi H7 memberi contoh role `admin/staff`. Implementasi proyek Simian Art yang sudah ada menggunakan `owner/admin`, dengan `owner` sebagai pengelola master layanan/pengaturan dan `admin` sebagai petugas operasional. Role tersebut dipertahankan agar fitur lama tidak rusak. Jika instruktur mewajibkan persis `admin/staff`, perubahan role harus disepakati sebagai perubahan desain sistem, bukan diganti diam-diam.
-
-Template H8 menyebut tabel `menus` dan `daily_orders` untuk Warung Tegal. Proyek ini adalah sistem kasir percetakan, sehingga master data yang setara adalah tabel `layanan` dan transaksi menggunakan tabel `pesanan` beserta `rincian_pesanan`.
+- **Muhamad Albar Raya Hama (Backend):** Controller, Form Request, migration/index unik, policy/middleware, seeder, pengujian backend, dan pemeriksaan log.
+- **Nurmasitah (Frontend/UI):** Layout publik, beranda, profil, tampilan tabel dan form, responsivitas, dan uji tampilan.
+- Keduanya membuat branch fitur dan Pull Request masing-masing. Setiap PR diperiksa anggota lain sebelum merge.
